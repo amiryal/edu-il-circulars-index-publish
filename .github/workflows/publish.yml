@@ -12,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
-      - run: mkdir _site && touch _site/index.html
+      - uses: cachix/install-nix-action@v32
+      - run: |
+          nix run github:amiryal/edu-il-circulars-index -- Index
       - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
       - uses: actions/deploy-pages@v4
